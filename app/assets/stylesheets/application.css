@@ -1,0 +1,322 @@
+/*
+ * This is a manifest file that'll be compiled into application.css, which will include all the files
+ * listed below.
+ *
+ * Any CSS and SCSS file within this directory, lib/assets/stylesheets, or any plugin's
+ * vendor/assets/stylesheets directory can be referenced here using a relative path.
+ *
+ * You're free to add application-wide styles to this file and they'll appear at the bottom of the
+ * compiled file so the styles you add here take precedence over styles defined in any other CSS/SCSS
+ * files in this directory. Styles in this file should be added after the last require_* statement.
+ * It is generally better to create a new file per style scope.
+ *
+ *= require_tree .
+ *= require_self
+ */
+
+:root {
+  --bg: #f4efe7;
+  --surface: #fffdf8;
+  --surface-strong: #ffffff;
+  --ink: #1f1d1a;
+  --muted: #6e665d;
+  --line: #dfd3c3;
+  --primary: #1f6f5f;
+  --primary-dark: #145144;
+  --danger: #a33b2b;
+  --shadow: 0 20px 50px rgba(31, 29, 26, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(31, 111, 95, 0.12), transparent 30%),
+    linear-gradient(180deg, #f8f3eb 0%, var(--bg) 100%);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25rem 5vw;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.topbar__nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.topbar__link {
+  color: var(--muted);
+}
+
+.page {
+  width: calc(100% - 2rem);
+  max-width: 1120px;
+  margin: 0 auto 4rem;
+}
+
+.hero,
+.panel {
+  background: rgba(255, 253, 248, 0.92);
+  border: 1px solid rgba(223, 211, 195, 0.8);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+}
+
+.hero {
+  padding: 5rem;
+  min-height: 68vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero__content {
+  max-width: 640px;
+}
+
+.hero h1,
+.panel h1 {
+  font-size: clamp(2.2rem, 6vw, 4.6rem);
+  line-height: 0.95;
+  margin: 0.25rem 0 1rem;
+}
+
+.hero__text {
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 50ch;
+}
+
+.hero__actions,
+.form-actions,
+.document-item__actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.panel {
+  padding: 2rem;
+}
+
+.panel--narrow {
+  max-width: 560px;
+  margin: 3rem auto 0;
+}
+
+.panel__header {
+  margin-bottom: 1.5rem;
+}
+
+.panel__header h1,
+.panel__header h2 {
+  margin: 0.2rem 0 0;
+}
+
+.panel__header--spread {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.form-card,
+.upload-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-grid__full {
+  grid-column: 1 / -1;
+}
+
+label {
+  display: block;
+  margin-bottom: 0.45rem;
+  font-size: 0.95rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  background: var(--surface-strong);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.85rem 1.2rem;
+  border: 1px solid transparent;
+  font: inherit;
+  cursor: pointer;
+}
+
+.button--primary {
+  background: var(--primary);
+  color: #fff;
+}
+
+.button--primary:hover {
+  background: var(--primary-dark);
+}
+
+.button--secondary {
+  background: transparent;
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.button--danger {
+  background: transparent;
+  border-color: rgba(163, 59, 43, 0.25);
+  color: var(--danger);
+}
+
+.button--small {
+  padding: 0.55rem 0.9rem;
+}
+
+.button--full {
+  width: 100%;
+}
+
+.link-inline {
+  color: var(--primary);
+}
+
+.dashboard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(300px, 0.9fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.profile-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.profile-summary span,
+.document-item span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.92rem;
+  margin-bottom: 0.2rem;
+}
+
+.bio-block {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.document-list {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.document-item {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  background: var(--surface-strong);
+}
+
+.empty-state {
+  color: var(--muted);
+}
+
+.alert {
+  padding: 1rem 1.2rem;
+  border-radius: 18px;
+  margin-bottom: 1rem;
+  border: 1px solid transparent;
+}
+
+.alert--success {
+  background: rgba(31, 111, 95, 0.12);
+  border-color: rgba(31, 111, 95, 0.24);
+}
+
+.alert--error {
+  background: rgba(163, 59, 43, 0.1);
+  border-color: rgba(163, 59, 43, 0.2);
+}
+
+.alert ul {
+  margin-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .hero {
+    padding: 2rem;
+    min-height: auto;
+  }
+
+  .dashboard,
+  .form-grid,
+  .profile-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .panel__header--spread,
+  .topbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

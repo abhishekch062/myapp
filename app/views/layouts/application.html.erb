@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Profile Vault</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= stylesheet_link_tag 'application', media: 'all', 'data-turbolinks-track': 'reload' %>
+  </head>
+
+  <body class="app-shell">
+    <header class="topbar">
+      <%= link_to "Profile Vault", root_path, class: "brand" %>
+      <nav class="topbar__nav">
+        <% if logged_in? %>
+          <%= link_to "Profile", profile_path, class: "topbar__link" %>
+          <%= button_to "Logout", logout_path, method: :delete, class: "button button--secondary button--small" %>
+        <% else %>
+          <%= link_to "Login", login_path, class: "topbar__link" %>
+          <%= link_to "Create account", sign_up_path, class: "button button--primary button--small" %>
+        <% end %>
+      </nav>
+    </header>
+
+    <main class="page">
+      <% flash.each do |type, message| %>
+        <div class="alert <%= type == "notice" ? "alert--success" : "alert--error" %>"><%= message %></div>
+      <% end %>
+      <%= yield %>
+    </main>
+  </body>
+</html>

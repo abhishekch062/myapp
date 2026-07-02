@@ -1,0 +1,12 @@
+one:
+  email: existing@example.com
+  password_salt: testsalt
+  password_hash: 28e6b251fd2ac1e9c631579663e92a6e891f708cc1293c2b5afddcb4139bd83c
+  full_name: Existing User
+  phone: "5551234567"
+  address: 123 Example Street
+  city: Example City
+  state: Example State
+  country: India
+  postal_code: "110001"
+  bio: Existing account for tests

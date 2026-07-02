@@ -1,0 +1,24 @@
+<section class="panel panel--narrow">
+  <div class="panel__header">
+    <p class="eyebrow">Welcome back</p>
+    <h1>Login to your account</h1>
+  </div>
+
+  <%= form_with url: login_path, class: "form-card" do |form| %>
+    <div class="form-grid">
+      <div class="form-grid__full">
+        <%= form.label :email %>
+        <%= form.email_field :email, required: true %>
+      </div>
+      <div class="form-grid__full">
+        <%= form.label :password %>
+        <%= form.password_field :password, required: true %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Login", class: "button button--primary" %>
+      <%= link_to "Create account", sign_up_path, class: "link-inline" %>
+    </div>
+  <% end %>
+</section>

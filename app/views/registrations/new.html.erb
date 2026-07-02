@@ -1,0 +1,62 @@
+<section class="panel">
+  <div class="panel__header">
+    <p class="eyebrow">New account</p>
+    <h1>Create your profile</h1>
+  </div>
+
+  <%= render "shared/errors", resource: @user %>
+
+  <%= form_with model: @user, url: sign_up_path, class: "form-card" do |form| %>
+    <div class="form-grid">
+      <div>
+        <%= form.label :full_name %>
+        <%= form.text_field :full_name, required: true %>
+      </div>
+      <div>
+        <%= form.label :email %>
+        <%= form.email_field :email, required: true %>
+      </div>
+      <div>
+        <%= form.label :phone %>
+        <%= form.telephone_field :phone %>
+      </div>
+      <div>
+        <%= form.label :postal_code %>
+        <%= form.text_field :postal_code %>
+      </div>
+      <div class="form-grid__full">
+        <%= form.label :address %>
+        <%= form.text_field :address %>
+      </div>
+      <div>
+        <%= form.label :city %>
+        <%= form.text_field :city %>
+      </div>
+      <div>
+        <%= form.label :state %>
+        <%= form.text_field :state %>
+      </div>
+      <div>
+        <%= form.label :country %>
+        <%= form.text_field :country %>
+      </div>
+      <div class="form-grid__full">
+        <%= form.label :bio %>
+        <%= form.text_area :bio, rows: 4 %>
+      </div>
+      <div>
+        <%= form.label :password %>
+        <%= form.password_field :password, required: true %>
+      </div>
+      <div>
+        <%= form.label :password_confirmation %>
+        <%= form.password_field :password_confirmation, required: true %>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <%= form.submit "Create account", class: "button button--primary" %>
+      <%= link_to "Already have an account?", login_path, class: "link-inline" %>
+    </div>
+  <% end %>
+</section>

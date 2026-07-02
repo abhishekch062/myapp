@@ -1,0 +1,71 @@
+<section class="dashboard">
+  <div class="dashboard__main">
+    <div class="panel">
+      <div class="panel__header panel__header--spread">
+        <div>
+          <p class="eyebrow">Your profile</p>
+          <h1><%= @user.full_name %></h1>
+        </div>
+        <%= link_to "Edit profile", edit_profile_path, class: "button button--secondary" %>
+      </div>
+
+      <div class="profile-summary">
+        <div>
+          <span>Email</span>
+          <strong><%= @user.email %></strong>
+        </div>
+        <div>
+          <span>Phone</span>
+          <strong><%= @user.phone.presence || "Not added" %></strong>
+        </div>
+        <div>
+          <span>Address</span>
+          <strong><%= @user.address.presence || "Not added" %></strong>
+        </div>
+        <div>
+          <span>Location</span>
+          <strong><%= [@user.city, @user.state, @user.country, @user.postal_code].reject(&:blank?).join(", ").presence || "Not added" %></strong>
+        </div>
+      </div>
+
+      <div class="bio-block">
+        <h2>About</h2>
+        <p><%= @user.bio.presence || "Add a short bio to complete your profile." %></p>
+      </div>
+    </div>
+  </div>
+
+  <aside class="dashboard__side">
+    <div class="panel">
+      <div class="panel__header">
+        <p class="eyebrow">Documents</p>
+        <h2>Stored files</h2>
+      </div>
+
+      <%= form_with url: documents_path, multipart: true, class: "upload-form" do |form| %>
+        <%= form.label :documents, "Upload documents" %>
+        <%= form.file_field :documents, multiple: true %>
+        <%= form.submit "Upload", class: "button button--primary button--full" %>
+      <% end %>
+
+      <div class="document-list">
+        <% if @user.documents.attached? %>
+          <% @user.documents.each do |document| %>
+            <div class="document-item">
+              <div>
+                <strong><%= document.filename.to_s %></strong>
+                <span><%= number_to_human_size(document.byte_size) %></span>
+              </div>
+              <div class="document-item__actions">
+                <%= link_to "Download", rails_blob_path(document, disposition: "attachment"), class: "link-inline" %>
+                <%= button_to "Delete", document_path(document.id), method: :delete, class: "button button--danger button--small" %>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <p class="empty-state">No documents uploaded yet.</p>
+        <% end %>
+      </div>
+    </div>
+  </aside>
+</section>
