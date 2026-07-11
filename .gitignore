@@ -33,3 +33,10 @@
 
 # Ignore master key for decrypting credentials and more.
 /config/master.key
+
+# Local environment overrides.
+.env
+.env.*
+
+# Filled-in Kubernetes secret (keep only 01-secret.example.yaml in git).
+/k8s/01-secret.yaml

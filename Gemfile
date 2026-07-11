@@ -6,6 +6,8 @@ ruby '2.7.8'
 # Bundle edge Rails instead: gem 'rails', github: 'rails/rails', branch: 'main'
 gem 'rails', '~> 6.1.7'
 gem 'pg', '~> 1.5'
+# AWS SDK for Active Storage S3 service (production file uploads)
+gem 'aws-sdk-s3', '~> 1', require: false
 # Use Puma as the app server
 gem 'puma', '~> 5.0'
 # Use SCSS for stylesheets
