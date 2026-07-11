@@ -19,6 +19,11 @@ Make sure the following are installed locally:
 - PostgreSQL running locally (default host `127.0.0.1`, port `5432`)
 - Node.js (for asset compilation)
 
+## Deployment
+
+- **Local development** with Docker Compose and **production** on Kubernetes / AWS EKS: see [DEPLOY.md](DEPLOY.md).
+- The instructions below cover running the app **directly on your machine** (without containers).
+
 ## Local deployment
 
 ### 1. Install dependencies

@@ -1,0 +1,36 @@
+# Public entrypoint via an AWS Application Load Balancer (ALB).
+# Requires the AWS Load Balancer Controller to be installed in the cluster:
+#   https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html
+#
+# The controller reads these annotations and provisions a real ALB with a public
+# DNS name. Point your domain (Route 53) at that ALB and put your ACM
+# certificate ARN below to enable HTTPS.
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: myapp
+  namespace: myapp
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP":80},{"HTTPS":443}]'
+    # Redirect all HTTP traffic to HTTPS at the load balancer.
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    # ACM certificate for your domain (request one in AWS Certificate Manager).
+    alb.ingress.kubernetes.io/certificate-arn: "REPLACE_WITH_ACM_CERTIFICATE_ARN"
+    alb.ingress.kubernetes.io/healthcheck-path: /
+spec:
+  ingressClassName: alb
+  rules:
+    # Replace with your real domain. Remove `host:` to accept any hostname
+    # (e.g. to test directly against the ALB's DNS name).
+    - host: myapp.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: myapp-web
+                port:
+                  number: 80

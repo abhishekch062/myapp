@@ -26,4 +26,7 @@ test:
 
 production:
   <<: *default
+  database: <%= ENV.fetch("PGDATABASE", "myapp_production") %>
+  # Connection details come from PGHOST/PGPORT/PGUSER/PGPASSWORD (injected via
+  # the Kubernetes ConfigMap + Secret). DATABASE_URL, if set, overrides them.
   url: <%= ENV["DATABASE_URL"] %>

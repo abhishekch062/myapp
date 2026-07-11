@@ -1,0 +1,15 @@
+#!/bin/bash -e
+
+# Remove a stale Puma pidfile left over from an ungraceful shutdown.
+rm -f /app/tmp/pids/server.pid
+
+# When AUTO_DB_PREPARE=true (used by docker-compose for local dev), create the
+# database if needed and run pending migrations before starting the server.
+# In Kubernetes this is left unset — migrations run once via the migrate Job
+# (k8s/07-migrate-job.yaml) so replicas don't race each other.
+if [ "${AUTO_DB_PREPARE}" = "true" ]; then
+  echo "==> Preparing database (create + migrate)…"
+  ./bin/rails db:prepare
+fi
+
+exec "$@"

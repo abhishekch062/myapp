@@ -1,0 +1,50 @@
+# Local development stack: Rails (development mode) + PostgreSQL.
+# Usage:
+#   docker compose up --build        # start the app at http://localhost:3000
+#   docker compose run --rm web bin/rails console
+#   docker compose down              # stop (add -v to also wipe the DB volume)
+
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: myapp_development
+    ports:
+      - "5432:5432"          # exposed so you can connect a GUI (TablePlus, etc.)
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  web:
+    build:
+      context: .
+      target: development       # the dev stage in the Dockerfile
+    command: bundle exec puma -C config/puma.rb
+    environment:
+      RAILS_ENV: development
+      # config/database.yml reads these:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      PGPASSWORD: postgres
+      # Create the DB and run migrations automatically on first boot:
+      AUTO_DB_PREPARE: "true"
+    ports:
+      - "3000:3000"
+    volumes:
+      - .:/app                  # live code reload — edits on the host apply instantly
+    depends_on:
+      db:
+        condition: service_healthy
+    # Gems live in the image (at /usr/local/bundle). After changing the Gemfile,
+    # rerun `docker compose build` to reinstall them.
+
+volumes:
+  db_data:
+

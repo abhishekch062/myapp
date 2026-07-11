@@ -1,0 +1,21 @@
+# Non-secret configuration shared by the web pods, the migrate job, and Postgres.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: myapp-config
+  namespace: myapp
+data:
+  RAILS_ENV: "production"
+  RAILS_LOG_TO_STDOUT: "true"
+  RAILS_SERVE_STATIC_FILES: "true"
+  RAILS_MAX_THREADS: "5"
+
+  # Database connection (password comes from the Secret, not here).
+  PGHOST: "myapp-postgres"      # matches the headless Service name below
+  PGPORT: "5432"
+  PGUSER: "myapp"
+  PGDATABASE: "myapp_production"
+
+  # Active Storage / S3 — set these to your bucket.
+  AWS_REGION: "us-east-1"
+  AWS_S3_BUCKET: "REPLACE_WITH_YOUR_S3_BUCKET_NAME"
